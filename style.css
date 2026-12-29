@@ -26,7 +26,7 @@ button:disabled { opacity: .5; cursor: default }
 :focus-visible { outline: 3px solid #ed8500; outline-offset: 3px }
 main { display: grid; grid-template-columns: 36% 1fr; gap: 32px; padding-bottom: 48px; align-items: start }
 .panel {
-  background: radial-gradient(#ffffff15 .9px, transparent 1px) 0 0 / 16px 16px, var(--ink);
+  background: radial-gradient(#ffffff15 .9px, transparent 1px) 0 0 / 16px 16px, #122443;
   color: white; border-radius: 24px; padding: 24px 28px;
 }
 .dial { position: relative; margin: 10px auto; width: min(100%, 340px) }
@@ -46,7 +46,7 @@ details { border-top: 1px solid #ffffff33; padding-top: 16px }
 .desk { display: flex; flex-direction: column; min-width: 0; align-self: stretch; position: relative }
 .switch { background: #dce4f2; padding: 4px; border-radius: 13px }
 .switch button { padding: 10px clamp(12px, 2vw, 28px) }
-[aria-pressed=true], #copy, dialog button { background: var(--blue); color: white }
+[aria-pressed=true], #copy, dialog button { background: #2049bd; color: white }
 #copy:hover, [aria-pressed=true]:hover, dialog button:hover { background: #183790 }
 #sample, #download { color: var(--blue) }
 .sheet {
@@ -65,7 +65,7 @@ small, #clear { color: #536682 }
 #mapping { font: bold 16px monospace }
 #swap {
   align-self: center; margin: -18px auto; z-index: 1; width: 52px; height: 52px;
-  padding: 0; background: var(--gold); border: 5px solid var(--paper); border-radius: 50%; font-size: 24px;
+  color: #122443; padding: 0; background: var(--gold); border: 5px solid var(--paper); border-radius: 50%; font-size: 24px;
 }
 #swap:hover { background: #ffc629 }
 #notice { position: absolute; top: 101%; right: 0; font-size: 14px }
@@ -99,3 +99,40 @@ dialog::backdrop { background: #12244399 }
 }
 .panel label, .panel, .sheet { min-width: 0 }
 #shift.long { font-size: 16px }
+
+.tools, .profiles, address { display: flex; align-items: center; justify-content: center; gap: 8px }
+.tools { flex: none }
+#theme, .profiles a {
+  display: grid; place-items: center; width: 42px; height: 42px;
+  padding: 0; border: 1px solid var(--line); border-radius: 50%;
+}
+#theme svg { width: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round }
+footer { border-top: 1px solid var(--line); padding: 26px 0 36px; text-align: center }
+footer h2 { font-size: 17px; font-weight: 400; letter-spacing: 0 }
+.profiles { margin: 12px 0; gap: 12px }
+.profiles a { color: inherit }
+.profiles svg { width: 23px; fill: currentColor }
+.profiles a:hover { color: var(--blue); border-color: currentColor }
+address { flex-wrap: wrap; gap: 4px 24px; font: inherit; font-size: 14px }
+address a { padding: 6px 0; color: var(--blue); text-decoration: none }
+address span { color: var(--ink); margin-left: 4px }
+address a:hover { text-decoration: underline; text-underline-offset: 4px }
+@media (max-width: 640px) {
+  address { flex-direction: column }
+  header { gap: 6px }
+  .tools { gap: 4px }
+}
+.sun, [data-theme="dark"] .moon { display: none }
+[data-theme="dark"] .sun { display: inline }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #091325;
+  --ink: #edf3ff;
+  --line: #334866;
+  --blue: #a4c5ff;
+}
+[data-theme="dark"] :is(.intro, small, #clear) { color: #b6c7df }
+[data-theme="dark"] .switch { background: #233550 }
+[data-theme="dark"] :is(.sheet, dialog) { background: #15243b }
+[data-theme="dark"] .result { background: #192f51; border-color: #3a5781 }
+[data-theme="dark"] textarea::placeholder { color: #a2b3cf }
