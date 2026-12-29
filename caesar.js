@@ -167,3 +167,35 @@ function setup() {
 
 if (typeof document !== "undefined") setup();
 if (typeof module !== "undefined") module.exports = { alphabetFor, transform, letters };
+
+function setupTheme() {
+  const button = document.getElementById("theme");
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  let preference;
+  try {
+    preference = localStorage.getItem("caesar-theme");
+  } catch {
+    // Local file previews can have storage disabled.
+  }
+
+  function applyTheme() {
+    const dark = preference ? preference === "dark" : system.matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    button.title = dark ? "Switch to light mode" : "Switch to dark mode";
+    button.setAttribute("aria-label", button.title);
+  }
+
+  button.onclick = () => {
+    preference = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme();
+    try {
+      localStorage.setItem("caesar-theme", preference);
+    } catch {
+      // The selected theme still works for this tab.
+    }
+  };
+  applyTheme();
+  system.addEventListener("change", applyTheme);
+}
+
+if (typeof document !== "undefined") setupTheme();
