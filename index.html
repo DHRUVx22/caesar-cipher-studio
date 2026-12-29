@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caesar Cipher Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="caesar.js"></script>
+</head>
+<body>
+<header>
+  <h1><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 10 20 0l20 10-20 10zM0 20l5-3 15 8 15-8 5 3-20 11zM0 30l5-3 15 8 15-8 5 3-20 10z"/></svg>Caesar Cipher Studio</h1>
+  <button id="help">How it works</button>
+</header>
+<main>
+  <section class="panel">
+    <div class="row"><h2>Shift key</h2><button id="reset">↺ Reset</button></div>
+    <div class="dial">
+      <svg id="wheel" viewBox="-160 -160 320 320" aria-hidden="true"></svg>
+      <input id="shift" aria-label="Shift key" type="number" value="3" required>
+    </div>
+    <div class="row">
+      <button id="minus" aria-label="Decrease shift">−</button>
+      <input id="range" type="range" min="0" max="25" value="3" aria-label="Adjust shift">
+      <button id="plus" aria-label="Increase shift">+</button>
+    </div>
+    <label>Alphabet
+      <select id="preset">
+        <option value="letters">English (A–Z)</option>
+        <option value="mixed">Letters and digits (A–Z, 0–9)</option>
+        <option value="custom">Custom</option>
+      </select>
+    </label>
+    <input id="alphabet" aria-label="Custom alphabet" autocomplete="off" hidden>
+    <details>
+      <summary>Text options</summary>
+      <label>Letter case
+        <select id="casing"><option>Preserve</option><option>Lowercase</option><option>Uppercase</option></select>
+      </label>
+      <label><input id="strip" type="checkbox"> Remove other symbols</label>
+    </details>
+    <div id="error" role="alert"></div>
+  </section>
+  <section class="desk" aria-label="Message editor">
+    <div class="row">
+      <div class="switch">
+        <button id="encode" aria-pressed="true">Encode</button>
+        <button id="decode" aria-pressed="false">Decode</button>
+      </div>
+      <button id="sample">Try example</button>
+    </div>
+    <div class="sheet">
+      <div class="row"><label for="source" id="from">Plaintext</label><button id="clear">Clear</button></div>
+      <textarea id="source" spellcheck="false" placeholder="Type or paste a message…" autocomplete="off">Meet me at midnight.</textarea>
+      <small id="count"></small>
+    </div>
+    <button id="swap" title="Use the result as input and reverse direction" aria-label="Swap input and output">⇅</button>
+    <div class="sheet result">
+      <div class="row"><label for="result" id="to">Ciphertext</label><small id="mapping"></small></div>
+      <textarea id="result" readonly spellcheck="false" placeholder="Your result will appear here"></textarea>
+      <div class="row"><button id="download">↓ Save .txt</button><button id="copy">Copy result</button></div>
+    </div>
+    <div id="notice" role="status"></div>
+  </section>
+</main>
+<dialog>
+  <h2>Reading the wheel</h2>
+  <p>Find a letter on the outer ring. The letter directly inside it is what you get in the result. With a shift of 3, A becomes D and Z wraps around to C.</p>
+  <p>Type a number in the middle or use the slider. Press ⇅ to send the result back through the wheel in reverse.</p>
+  <p>Case can be lost when letters become digits. Removing symbols or changing case also discards information.</p>
+  <p>Use this for puzzles only. Your text stays in this tab.</p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+</body>
+</html>
